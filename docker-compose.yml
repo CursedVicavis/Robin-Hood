@@ -1,0 +1,16 @@
+services:
+  cobalt:
+    build:
+      context: ./cobalt
+      dockerfile: Dockerfile
+      target: api
+    restart: unless-stopped
+    ports:
+      # Solo accesible localmente desde esta máquina (no expuesto a internet)
+      - "127.0.0.1:9000:9000"
+    environment:
+      API_URL: "http://127.0.0.1:9000"
+      API_PORT: "9000"
+      RATELIMIT_MAX: "60"
+      TUNNEL_RATELIMIT_MAX: "120"
+      LOG_LEVEL: "info"

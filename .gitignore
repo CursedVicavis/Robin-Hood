@@ -1,0 +1,7 @@
+node_modules/
+bot/node_modules/
+.env
+bot/.env
+cobalt/
+.DS_Store
+Thumbs.db

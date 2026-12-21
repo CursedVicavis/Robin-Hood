@@ -1,0 +1,17 @@
+{
+  "name": "robin-hood-discord-bot",
+  "version": "1.0.0",
+  "description": "Bot de Discord para descargar videos usando una instancia local de Cobalt API",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "deploy": "node deploy-commands.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}
