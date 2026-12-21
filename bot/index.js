@@ -130,17 +130,14 @@ function explainEmptyStream({ url, audioOnly, cobaltStatus, estimatedLength }) {
       ? `Cobalt encontró el stream (~${formatMB(estimatedLength)}), pero al transferirlo YouTube cerró la conexión con **0 bytes**.`
       : "Cobalt no recibió datos (**0 bytes**) desde los servidores de YouTube.";
     return (
-      `❌ **YouTube bloqueó o cortó la descarga (0 bytes).**\n` +
+      `❌ **YouTube es un mamon y corto la descarga (0 bytes).**\n` +
       `${detail}\n` +
       `**Motivos comunes en YouTube:** rechazo temporal \`403\` del CDN de YouTube al túnel de Cobalt (fallo conocido en algunas canciones/videos musicales), restricción de edad/región, o sesión/token PO rechazado.\n` +
       `💡 ${tips}`
     );
   }
 
-  return (
-    `❌ **La descarga devolvió un archivo vacío (0 bytes)** (estado \`${cobaltStatus}\`).\n` +
-    `Es probable que la plataforma haya rechazado el acceso al archivo multimedia o que el enlace temporal haya expirado.`
-  );
+  return `La descarga no devolvió nada we. Mira \`${cobaltStatus}\`. A lo mejor la plataforma rechazo el acceso o el enlace expiro pero a mi no me mires`;
 }
 
 /**
@@ -185,7 +182,7 @@ async function resolveMediaForDiscord({
 
       if (fitted.ok) {
         const note = fitted.compressed
-          ? `Comprimido automáticamente (${formatMB(fitted.originalBytes)} → ${formatMB(fitted.finalBytes)}).`
+          ? `se comprimio de ${formatMB(fitted.originalBytes)} a ${formatMB(fitted.finalBytes)} uwu`
           : undefined;
         return {
           content: note,
@@ -216,25 +213,25 @@ async function resolveMediaForDiscord({
       if (fitted.reason === "http_error") {
         console.warn(`[cobalt] HTTP ${fitted.status} al descargar medio | url=${url}`);
         return {
-          error: `❌ No se pudo descargar el archivo desde el origen (error **HTTP ${fitted.status}**). Puede que la plataforma haya bloqueado la descarga o el enlace haya expirado.`,
+          error: `No se pudo descargar w mira el error **HTTP ${fitted.status}**. A lo mejor la plataforma rechazo el acceso o el enlace expiro pero a mi no me mires`,
         };
       }
 
       if (fitted.reason === "exceeds_ceiling") {
         return {
-          error: `❌ El archivo supera el límite máximo de procesamiento (${formatMB(MAX_COMPRESS_INPUT_BYTES)}). Prueba bajar la \`calidad\` o usar \`/audio\`.`,
+          error: `esta vaina pesa mas que vos y yo combinados checa el limite de ${formatMB(MAX_COMPRESS_INPUT_BYTES)} baja la calidad o usa /audio`,
         };
       }
 
       if (fitted.reason === "too_long") {
         return {
-          error: `❌ El video es demasiado largo para comprimirlo por debajo de **${formatMB(MAX_BYTES)}** con calidad aceptable. Prueba usar \`/audio\`.`,
+          error: `este video esta larguito. búscate otro mas chico a la otra maje solo se permite **${formatMB(MAX_BYTES)}** con calidad aceptable`,
         };
       }
 
       if (fitted.reason === "unknown_duration") {
         return {
-          error: `❌ El archivo descargado pesa más de **${formatMB(MAX_BYTES)}** y FFmpeg no pudo leer su duración para comprimirlo (posible stream dañado o incompleto).`,
+          error: "asaber de donde sacaste esto que ni FFmpeg puede leer la duración. yo que vos dejo de probar",
         };
       }
 
@@ -242,13 +239,13 @@ async function resolveMediaForDiscord({
         const sizeInfo = fitted.size ? ` (${formatMB(fitted.size)})` : "";
         return {
           error: audioOnly
-            ? `❌ El archivo de audio${sizeInfo} supera el límite de **${formatMB(MAX_BYTES)}** de Discord. Prueba bajar el \`bitrate\` (ej. \`96 kbps\`).`
-            : `❌ El archivo${sizeInfo} supera el límite de **${formatMB(MAX_BYTES)}** de Discord. Prueba bajar la \`calidad\` (ej. \`480p\` o \`360p\`).`,
+            ? `Discord es un mamon y tu audio${sizeInfo} supero **${formatMB(MAX_BYTES)}** unu`
+            : `Discord es un mamon y tu archivo${sizeInfo} supero **${formatMB(MAX_BYTES)}**. Bajemos la calidad a ver que pedo`,
         };
       }
 
       return {
-        error: `❌ No se pudo ajustar el archivo por debajo de **${formatMB(MAX_BYTES)}** (motivo: \`${fitted.reason}\`).`,
+        error: `Nambe ni FFmpeg logro ajustar tu video maje. Busca que sea debajo de **${formatMB(MAX_BYTES)}**. ira: \`${fitted.reason}\``,
       };
     }
 
@@ -292,11 +289,11 @@ async function resolveMediaForDiscord({
       if (attachments.length === 0) {
         if (emptyCount > 0 && skipped === 0) {
           return {
-            error: "❌ Los medios del enlace devolvieron 0 bytes (la plataforma bloqueó o cortó la descarga).",
+            error: "Mira no eres tu son ellos (los del enlace) sorry",
           };
         }
         return {
-          error: `❌ Los archivos del enlace superan el límite de **${formatMB(MAX_BYTES)}** de Discord.`,
+          error: `Ay cabron pues estas descargando la biblia o que. Superaste el limite de **${formatMB(MAX_BYTES)}** de Discord.`,
         };
       }
 
@@ -311,10 +308,10 @@ async function resolveMediaForDiscord({
       };
     }
 
-    return { error: `❌ Tipo de respuesta no soportado por el bot: \`${result.status}\`.` };
+    return { error: "No ya no quiero nada unu" };
   }
 
-  return { error: "❌ No se pudo completar la descarga tras reintentar." };
+  return { error: "No. ya intente y no se puede unu" };
 }
 
 function attachHandlers(client, { autoModeSupported }) {
@@ -467,7 +464,7 @@ function attachHandlers(client, { autoModeSupported }) {
     if (commandName === "descargar" || commandName === "audio") {
       if (!checkCooldown(interaction.user.id)) {
         return interaction.reply({
-          content: "Espera unos segundos antes de volver a usar el comando.",
+          content: "Esperate unos segundos papoi",
           flags: MessageFlags.Ephemeral,
         });
       }
@@ -475,7 +472,7 @@ function attachHandlers(client, { autoModeSupported }) {
       const url = interaction.options.getString("url", true).trim();
       if (!isValidHttpUrl(url)) {
         return interaction.reply({
-          content: "Por favor envía una URL http/https válida.",
+          content: "esa url que wey",
           flags: MessageFlags.Ephemeral,
         });
       }
@@ -500,12 +497,12 @@ function attachHandlers(client, { autoModeSupported }) {
           audioBitrate,
           onRetrying: async () => {
             await interaction.editReply(
-              "El primer intento devolvió un stream vacío (0 bytes); reintentando con una sesión nueva..."
+              "se intento una vez y no funco espera le doy vuelta al asunto"
             );
           },
           onCompressing: async (origBytes) => {
             await interaction.editReply(
-              `El video pesa ${formatMB(origBytes)} (supera ${formatMB(MAX_BYTES)}); comprimiendo automáticamente con FFmpeg...`
+              `nambe maje este video pesa ${formatMB(origBytes)} y supera ${formatMB(MAX_BYTES)} déjame ver si lo comprimo con FFmpeg`
             );
           },
         });
@@ -520,12 +517,8 @@ function attachHandlers(client, { autoModeSupported }) {
         });
       } catch (err) {
         console.error(`Error procesando /${commandName}:`, err);
-        const detail =
-          err?.name === "TimeoutError"
-            ? "La descarga tardó demasiado y agotó el tiempo de espera."
-            : `Error técnico: \`${err?.message || "desconocido"}\`.`;
         return interaction.editReply(
-          `❌ Ocurrió un error al descargar el archivo. ${detail}\nVerifica también que Cobalt esté encendido (\`/estado\`).`
+          "ijue ocurrió un error. Dile a javi que si esta Cobalt encendido o usa /estado"
         );
       }
     }

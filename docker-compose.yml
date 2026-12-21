@@ -11,6 +11,8 @@ services:
     environment:
       API_URL: "http://127.0.0.1:9000"
       API_PORT: "9000"
+      CUSTOM_INNERTUBE_CLIENT: "VISIONOS"
+      FALLBACK_CUSTOM_INNERTUBE_CLIENT: "YTKIDS"
       RATELIMIT_MAX: "60"
       TUNNEL_RATELIMIT_MAX: "120"
       LOG_LEVEL: "info"
